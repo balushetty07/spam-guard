@@ -1,0 +1,8 @@
+[project]
+name = "spam-guard-vercel"
+version = "1.0.0"
+description = "Spam Guard NNML project with a static premium frontend and FastAPI model API."
+requires-python = ">=3.13,<3.14"
+
+[tool.vercel]
+entrypoint = "app:app"

@@ -1,0 +1,9 @@
+.venv
+venv
+__pycache__
+*.pyc
+spam.csv
+history.db
+*.sqlite
+*.sqlite3
+.DS_Store

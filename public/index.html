@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content="Spam Guard — an academic SMS spam classification project using TF-IDF, Naive Bayes, Logistic Regression and an MLP neural network." />
+  <title>Spam Guard — Message Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="ambient ambient-c"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Spam Guard home">
+      <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.5 29 7.7v8.7c0 7.2-4.6 12.1-11 16.1C11.6 28.5 7 23.6 7 16.4V7.7L18 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m12.2 18 3.8 3.8 8-8.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-copy"><strong>spam<span>guard</span></strong><small>MESSAGE INTELLIGENCE</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home" data-nav="home">Overview</a>
+      <a class="nav-link" href="#classifier" data-nav="classifier">Classifier</a>
+      <a class="nav-link" href="#performance" data-nav="performance">Model insights</a>
+      <a class="nav-link" href="#about" data-nav="about">About project</a>
+    </nav>
+    <div class="top-actions">
+      <span class="api-status" id="apiStatus"><i></i><span>Connecting</span></span>
+      <a class="top-cta" href="#classifier">Run a scan <span>↗</span></a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> NLP · MACHINE LEARNING · NEURAL NETWORKS</div>
+        <h1>Understand message patterns.<br/><span>Evaluate SMS spam detection.</span></h1>
+        <p class="hero-lede">Explore how Multinomial Naive Bayes, Logistic Regression and an MLP neural network interpret SMS text. Submit a message to inspect its estimated spam probability, then review model performance using precision, recall, F1-score and confusion matrices.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#classifier">Analyse a message <span>→</span></a>
+          <a class="button button-quiet" href="#about">Explore the methodology <span>↘</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-avatars"><span>NB</span><span>LR</span><span>MLP</span></div>
+          <div><strong>Three learning approaches</strong><small>One shared text representation · Side-by-side evaluation</small></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal delay-1" aria-label="Illustration of message classification">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-glow"></div>
+        <div class="floating-chip chip-top"><span class="chip-icon cyan">✳</span><span><small>FEATURE SPACE</small><b>5,000 dimensions</b></span></div>
+        <div class="visual-core">
+          <div class="core-ring"><div class="core-shield"><svg viewBox="0 0 64 64"><path d="M32 5 52 12v16c0 13-8 22-20 30C20 50 12 41 12 28V12L32 5Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m22 31 7 7 14-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+          <div class="core-caption"><span class="live-pulse"></span> CLASSIFICATION ENGINE <small>TEXT → FEATURES → PREDICTION</small></div>
+        </div>
+        <div class="floating-chip chip-left"><span class="chip-icon violet">⌘</span><span><small>MODEL LAYER</small><b>Naive Bayes · LR · MLP</b></span></div>
+        <div class="floating-chip chip-bottom"><span class="chip-icon green">✓</span><span><small>EVALUATION</small><b>Precision · Recall · F1</b></span></div>
+        <div class="visual-coordinates">SG / 01<br/>NNML SYSTEM</div>
+      </div>
+      <div class="hero-footer reveal delay-2">
+        <div class="hero-stat"><strong id="heroSamples">5,572</strong><span>SMS records<br/>in the dataset</span></div>
+        <div class="hero-stat"><strong>03</strong><span>Classification<br/>models</span></div>
+        <div class="hero-stat"><strong>5K</strong><span>Maximum TF–IDF<br/>features</span></div>
+        <div class="hero-stat"><strong>80/20</strong><span>Stratified train<br/>and test split</span></div>
+        <div class="hero-stat-note">An academic engineering project<br/>built at SJCE · Mysuru</div>
+      </div>
+    </section>
+
+    <section class="section-shell workspace-section" id="classifier">
+      <div class="section-heading reveal">
+        <div><div class="eyebrow">01 / CLASSIFICATION STUDIO</div><h2>Put a message<br/><span>under the lens.</span></h2></div>
+        <p>Choose a trained model, enter an SMS and inspect the estimated class probabilities. Each model sees the same cleaned text and TF–IDF representation.</p>
+      </div>
+      <div class="workspace-grid">
+        <aside class="model-panel glass-card reveal">
+          <div class="panel-topline"><span class="step-index">01</span><span class="panel-kicker">SELECT A MODEL</span><span class="panel-badge">3 algorithms</span></div>
+          <h3>Choose your engine</h3><p class="panel-copy">Switch between three independently trained classifiers.</p>
+          <div class="model-options" role="radiogroup" aria-label="Select a classification model">
+            <label class="model-option selected"><input type="radio" name="model" value="naive_bayes" checked/><span class="model-symbol symbol-cyan">NB</span><span class="model-text"><b>Naive Bayes</b><small>Probabilistic baseline</small></span><span class="model-check">✓</span></label>
+            <label class="model-option"><input type="radio" name="model" value="logistic_regression"/><span class="model-symbol symbol-blue">LR</span><span class="model-text"><b>Logistic Regression</b><small>Linear classifier</small></span><span class="model-check">✓</span></label>
+            <label class="model-option"><input type="radio" name="model" value="mlp"/><span class="model-symbol symbol-violet">NN</span><span class="model-text"><b>MLP Neural Network</b><small>32-neuron hidden layer</small></span><span class="model-check">✓</span></label>
+          </div>
+          <div class="model-description" id="modelDescription"><span class="description-icon">ⓘ</span><span>Uses Bayes' theorem and learned word-feature likelihoods to estimate the message class.</span></div>
+          <div class="model-panel-foot"><span class="mini-dot"></span><span id="modelReadyText">Checking trained model files…</span></div>
+        </aside>
+
+        <div class="composer-panel glass-card reveal delay-1">
+          <div class="panel-topline"><span class="step-index">02</span><span class="panel-kicker">MESSAGE COMPOSER</span><span class="privacy-label">⌑ API inference · no server log</span></div>
+          <div class="composer-heading"><div><h3>What did you receive?</h3><p class="panel-copy">Paste the SMS content below. The text is sent to the Python API and analysed by your selected trained model.</p></div><span class="composer-icon">✳</span></div>
+          <div class="textarea-wrap"><textarea id="messageInput" maxlength="10000" placeholder="Paste a message here…&#10;&#10;Example: Congratulations! You have won a special reward. Claim your offer today." spellcheck="false"></textarea><div class="textarea-meta"><span id="inputHint">Message is sent to the model API for analysis</span><span><b id="charCount">0</b> / 10,000</span></div></div>
+          <div class="sample-row"><span class="sample-label">TRY AN EXAMPLE</span><button class="sample-chip" data-sample="normal">Personal SMS</button><button class="sample-chip" data-sample="promo">Promotion</button><button class="sample-chip" data-sample="phishing">Bank alert</button></div>
+          <div class="composer-actions"><button class="button button-primary scan-button" id="scanButton" disabled><span class="scan-icon">⌕</span> Analyse message <span class="button-arrow">→</span></button><span class="composer-footnote">Do not enter passwords, OTPs or private information.</span></div>
+        </div>
+      </div>
+
+      <section class="result-wrap" id="resultWrap" aria-live="polite" hidden>
+        <div class="result-top"><div><div class="eyebrow">03 / MODEL OUTPUT</div><h3>Analysis <span>result</span></h3></div><button class="text-button" id="copyResult">Copy summary ↗</button></div>
+        <div class="result-grid">
+          <div class="result-main glass-card" id="resultCard">
+            <div class="result-status-row"><span class="result-status" id="resultStatus">AWAITING RESULT</span><span class="result-model" id="resultModel">Selected model</span></div>
+            <div class="result-title" id="resultTitle">Message analysis</div>
+            <p class="result-explanation" id="resultExplanation">The model output will appear here.</p>
+            <div class="result-details"><div><small>SPAM PROBABILITY</small><strong id="spamProbability">—</strong></div><div><small>HAM PROBABILITY</small><strong id="hamProbability">—</strong></div><div><small>MESSAGE SIZE</small><strong id="messageSize">—</strong></div></div>
+          </div>
+          <div class="probability-card glass-card"><div class="probability-head"><div><small>ESTIMATED SPAM SCORE</small><strong id="scoreLarge">—</strong></div><span class="score-symbol">◌</span></div><div class="probability-track"><div class="probability-fill" id="probabilityFill"></div></div><div class="probability-scale"><span>Lower score</span><span>Higher score</span></div><div class="probability-note">Model probability estimates are not guaranteed to be calibrated and do not verify the sender or destination URL.</div></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="section-shell performance-section" id="performance">
+      <div class="section-heading reveal">
+        <div><div class="eyebrow">02 / MODEL PERFORMANCE</div><h2>Measure the<br/><span>way models learn.</span></h2></div>
+        <p>Compare the saved held-out test results from the latest local training run. The confusion matrices show the exact correct and incorrect classifications.</p>
+      </div>
+      <div class="metrics-topline"><span class="report-dot"></span><span id="metricsSource">Loading saved evaluation report…</span><span class="report-date" id="reportDate">—</span></div>
+      <div class="model-metric-grid" id="modelMetricGrid"><div class="loading-card">Loading model metrics…</div></div>
+      <div class="confusion-heading"><div><span class="eyebrow">ERROR ANALYSIS</span><h3>Confusion matrices</h3></div><p>Rows show the actual class. Columns show the model's predicted class.</p></div>
+      <div class="confusion-grid" id="confusionGrid"><div class="loading-card">Loading confusion matrices…</div></div>
+      <div class="metric-footnote"><span>ⓘ</span><p>Accuracy is the share of all correct predictions. Precision measures how many predicted spam messages were actually spam. Recall measures how much actual spam was detected. F1-score balances precision and recall. These values describe the saved test run, not the live sample messages typed above.</p></div>
+    </section>
+
+    <section class="section-shell architecture-section" id="about">
+      <div class="section-heading reveal"><div><div class="eyebrow">03 / ENGINEERING DOCUMENTATION</div><h2>Built on data.<br/><span>Explained by design.</span></h2></div><p>A transparent overview of the dataset, preprocessing pipeline, feature extraction, model configurations and software architecture.</p></div>
+      <div class="architecture-flow glass-card reveal">
+        <div class="flow-step"><span>01</span><b>SMS dataset</b><small>5,572 usable rows</small></div><i>→</i>
+        <div class="flow-step"><span>02</span><b>Preprocessing</b><small>Normalise & tokenise</small></div><i>→</i>
+        <div class="flow-step"><span>03</span><b>TF–IDF</b><small>Up to 5,000 features</small></div><i>→</i>
+        <div class="flow-step"><span>04</span><b>Three models</b><small>NB · LR · MLP</small></div><i>→</i>
+        <div class="flow-step"><span>05</span><b>Evaluation</b><small>Metrics & confusion</small></div>
+      </div>
+      <div class="about-grid">
+        <article class="glass-card about-card reveal"><div class="about-icon cyan-icon">▤</div><span class="card-overline">DATASET</span><h3>SMS Spam Collection</h3><p>The training file contains message text and a binary label. The original CSV includes extra unused columns; the training script keeps only the label and message fields.</p><div class="dataset-stats" id="datasetStats"><div><b>5,572</b><small>usable messages</small></div><div><b>86.6%</b><small>ham</small></div><div><b>13.4%</b><small>spam</small></div></div></article>
+        <article class="glass-card about-card reveal delay-1"><div class="about-icon violet-icon">⌁</div><span class="card-overline">PREPROCESSING</span><h3>Consistent text cleaning</h3><ul class="clean-list"><li>Convert text to lowercase.</li><li>Replace URLs and domain-like text with the neutral token <code>urltoken</code>.</li><li>Remove punctuation and non-alphanumeric symbols.</li><li>Preserve digits and collapse repeated whitespace.</li><li>Use the same <code>clean_text()</code> function for training and inference.</li></ul></article>
+        <article class="glass-card about-card reveal"><div class="about-icon blue-icon">▦</div><span class="card-overline">FEATURE EXTRACTION</span><h3>TF–IDF vectorisation</h3><p>Term Frequency–Inverse Document Frequency converts cleaned text into sparse numeric features. The vectorizer learns its vocabulary and IDF values from training messages only.</p><div class="parameter-list"><div><span>Stop words</span><b>English</b></div><div><span>Maximum features</span><b>5,000</b></div><div><span>Analyzer</span><b>Word</b></div><div><span>Default n-gram range</span><b>(1, 1)</b></div><div><span>Normalization</span><b>L2</b></div><div><span>Use inverse document frequency</span><b>True</b></div><div><span>Smooth IDF</span><b>True</b></div><div><span>Sublinear TF</span><b>False</b></div><div><span>Binary counts</span><b>False</b></div><div><span>Minimum / maximum document frequency</span><b>1 / 1.0</b></div></div></article>
+        <article class="glass-card about-card reveal delay-1"><div class="about-icon green-icon">◉</div><span class="card-overline">TRAIN / TEST DESIGN</span><h3>Reproducible evaluation</h3><p>A stratified split keeps approximately the same ham/spam proportion in each subset. TF–IDF is fitted only after the split, preventing test vocabulary from leaking into training.</p><div class="parameter-list"><div><span>Training proportion</span><b>80%</b></div><div><span>Testing proportion</span><b>20%</b></div><div><span>Random state</span><b>42</b></div><div><span>Stratification</span><b>Enabled</b></div></div></article>
+      </div>
+      <div class="model-spec-heading"><div><span class="eyebrow">MODEL CONFIGURATION</span><h3>Three algorithms. Different learning behaviours.</h3></div><p>Explicit training settings and relevant scikit-learn defaults are documented below. Any other constructor fields retain the installed library defaults.</p></div>
+      <div class="spec-grid">
+        <article class="glass-card spec-card"><div class="spec-top"><span class="model-symbol symbol-cyan">NB</span><span class="spec-tag">CLASSICAL ML</span></div><h3>Multinomial Naive Bayes</h3><p>A probabilistic classifier that applies Bayes' theorem to feature likelihoods. It is a lightweight baseline for sparse text data.</p><div class="parameter-list"><div><span>Alpha (smoothing)</span><b>1.0</b></div><div><span>Fit class prior</span><b>True</b></div><div><span>Custom class prior</span><b>None</b></div><div><span>Force alpha</span><b>True</b></div><div><span>Training features</span><b>TF–IDF</b></div></div></article>
+        <article class="glass-card spec-card"><div class="spec-top"><span class="model-symbol symbol-blue">LR</span><span class="spec-tag">CLASSICAL ML</span></div><h3>Logistic Regression</h3><p>A linear classifier that learns feature weights and maps their combination to class probabilities. Balanced class weighting is used during training.</p><div class="parameter-list"><div><span>Class weight</span><b>Balanced</b></div><div><span>Maximum iterations</span><b>1,000</b></div><div><span>Solver</span><b>LBFGS</b></div><div><span>Regularization C</span><b>1.0</b></div><div><span>Penalty</span><b>L2</b></div><div><span>Fit intercept</span><b>True</b></div><div><span>Tolerance</span><b>0.0001</b></div><div><span>Random state</span><b>42</b></div></div></article>
+        <article class="glass-card spec-card featured-spec"><div class="spec-top"><span class="model-symbol symbol-violet">NN</span><span class="spec-tag spec-tag-violet">NEURAL NETWORK</span></div><h3>Multilayer Perceptron</h3><p>A feed-forward neural network. Its hidden layer learns non-linear combinations of the TF–IDF features through backpropagation.</p><div class="neural-mini"><span>INPUT</span><i></i><span class="neuron-pile">● ● ●<br/>● ● ●</span><i></i><span>OUTPUT</span></div><div class="parameter-list"><div><span>Hidden layers</span><b>(32,)</b></div><div><span>Activation</span><b>ReLU</b></div><div><span>Optimizer</span><b>Adam</b></div><div><span>L2 alpha</span><b>0.0001</b></div><div><span>Batch size</span><b>128</b></div><div><span>Initial learning rate</span><b>0.001</b></div><div><span>Maximum iterations</span><b>60</b></div><div><span>Early stopping</span><b>True</b></div><div><span>Validation fraction</span><b>0.10</b></div><div><span>Early-stop patience</span><b>6 epochs</b></div><div><span>Sample weighting</span><b>Balanced</b></div><div><span>Gradient tolerance</span><b>0.0001</b></div><div><span>Learning-rate schedule</span><b>Constant</b></div><div><span>Shuffle batches</span><b>True</b></div><div><span>Adam β₁ / β₂</span><b>0.9 / 0.999</b></div><div><span>Adam epsilon</span><b>1e-8</b></div><div><span>Momentum</span><b>0.9</b></div><div><span>Nesterov momentum</span><b>True</b></div><div><span>Random state</span><b>42</b></div></div></article>
+      </div>
+      <div class="implementation-grid">
+        <article class="glass-card implementation-card"><span class="card-overline">APPLICATION LAYER</span><h3>From text to response</h3><div class="implementation-row"><span>01</span><div><b>HTML, CSS & JavaScript</b><small>Responsive interface, navigation, local scan history and visualisations.</small></div></div><div class="implementation-row"><span>02</span><div><b>FastAPI</b><small>Validates requests and exposes health, metrics, model and prediction endpoints.</small></div></div><div class="implementation-row"><span>03</span><div><b>scikit-learn + Joblib</b><small>Loads the saved TF–IDF vectorizer and trained estimators for inference.</small></div></div><div class="implementation-row"><span>04</span><div><b>Vercel</b><small>Serves static frontend assets and deploys the Python API.</small></div></div></article>
+        <article class="glass-card implementation-card"><span class="card-overline">SCOPE & RESPONSIBLE USE</span><h3>What the model does not claim</h3><ul class="clean-list"><li>The training data is SMS-focused; performance on other message types and languages is not established.</li><li>URL tokenisation detects link-like text only; it does not visit or verify a destination.</li><li>Predicted probabilities are model estimates and are not guaranteed to be calibrated.</li><li>A HAM prediction is not a guarantee that a message is safe.</li><li>This is an academic demonstration, not a commercial security product.</li></ul></article>
+      </div>
+      <div class="team-strip glass-card"><div><span class="eyebrow">PROJECT TEAM</span><h3>Built as an ECE NNML project</h3><p>Department of Electronics & Communication Engineering · SJCE, Mysuru</p></div><div class="team-members"><a href="https://github.com/balushetty07" target="_blank" rel="noopener">BS <span>Balu S ↗</span></a><div>VK <span>Vijaya Kumar</span></div><div>GS <span>Ganesh SP</span></div></div></div>
+    </section>
+
+    <section class="section-shell activity-section" id="activity">
+      <div class="section-heading compact-heading"><div><div class="eyebrow">04 / THIS BROWSER</div><h2>Recent <span>scans.</span></h2></div><p>Recent results are stored only in this browser's local storage. They are not sent to a hosted database.</p></div>
+      <div class="activity-card glass-card"><div class="activity-header"><div><h3>Session activity</h3><small id="historyCount">No saved scans yet</small></div><div class="activity-actions"><button class="small-button" id="downloadHistory" disabled>Download CSV ↓</button><button class="small-button danger-button" id="clearHistory" disabled>Clear history</button></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Message</th><th>Prediction</th><th>Spam score</th><th>Model</th><th>Time</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-cell">Your completed scans will appear here.</td></tr></tbody></table></div></div>
+    </section>
+  </main>
+
+  <footer class="footer section-shell"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 36 36"><path d="M18 3.5 29 7.7v8.7c0 7.2-4.6 12.1-11 16.1C11.6 28.5 7 23.6 7 16.4V7.7L18 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m12.2 18 3.8 3.8 8-8.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-copy"><strong>spam<span>guard</span></strong><small>MESSAGE INTELLIGENCE</small></span></a><p>Academic NNML project · SJCE, Mysuru</p><span class="footer-note">Built to study how models read messages.</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
