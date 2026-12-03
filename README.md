@@ -1,586 +1,89 @@
-# 🛡️ Spam Guard — Intelligent SMS Spam Detection System
+# 🛡️ Spam Guard — Message Intelligence
 
-\<p align="center">
-&#x20; \<strong>Message Intelligence · Machine Learning · Natural Language Processing\</strong>
-\</p>
+**An SMS spam classification web application built with Natural Language Processing (NLP), Machine Learning, FastAPI, and a responsive web interface.**
 
-\<p align="center">   \<a href="[https://spam-guard-protection.vercel.app/](https://spam-guard-protection.vercel.app/)">\<strong>🌐 Live Demo\</strong>\</a> •   \<a href="[https://github.com/balushetty07/spam-guard](https://github.com/balushetty07/spam-guard)">\<strong>💻 GitHub Repository\</strong>\</a> •   \<a href="[https://spam-guard-protection.vercel.app/api/health](https://spam-guard-protection.vercel.app/api/health)">\<strong>⚙️ API Health\</strong>\</a> \</p>
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://spam-guard-protection.vercel.app/)
+[![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.9.1-orange?logo=scikitlearn)](https://scikit-learn.org/)
+[![Models](https://img.shields.io/badge/ML%20Models-3-7952b3)](#-machine-learning-models)
+[![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)](https://vercel.com/)
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.13-blue?logo=python](https://img.shields.io/badge/Python-3.13-blue?logo=python)" alt="Python 3.13">   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" alt="FastAPI">   \<img src="[https://img.shields.io/badge/Scikit--learn-1.9.1-orange?logo=scikitlearn](https://img.shields.io/badge/Scikit--learn-1.9.1-orange?logo=scikitlearn)" alt="Scikit-learn">   \<img src="[https://img.shields.io/badge/Models-3-purple](https://img.shields.io/badge/Models-3-purple)" alt="Three ML models">   \<img src="[https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)" alt="Vercel">   \<img src="[https://img.shields.io/badge/Status-Deployed-success](https://img.shields.io/badge/Status-Deployed-success)" alt="Deployed"> \</p>
-
----
-
-## 📌 1. Project Overview
-
-**Spam Guard** is a web-based SMS spam detection system that uses Natural Language Processing (NLP) and Machine Learning (ML) to classify text messages into two categories:
-
-- **SPAM:** Unwanted, promotional, suspicious, or potentially fraudulent messages.
-- **HAM:** Normal and legitimate messages.
-
-The system uses three different machine learning algorithms to analyse messages independently and compare their predictions:
-
-1. Multinomial Naive Bayes
-2. Logistic Regression
-3. Multi-Layer Perceptron (MLP) Neural Network
-
-A TF-IDF feature extraction pipeline converts text messages into numerical representations that can be processed by the machine learning models.
-
-The application provides an interactive web interface, model comparison, spam probability estimates, evaluation metrics, and recent prediction history.
-
-The backend is developed using FastAPI, while the frontend uses HTML, CSS, and JavaScript. The complete application is deployed on Vercel.
-
-### 🎯 Project Objective
-
-The primary objective is to develop and deploy an intelligent SMS classification system that:
-
-- Automatically identifies spam and legitimate messages.
-- Applies NLP techniques to prepare text for machine learning.
-- Implements and compares multiple classification algorithms.
-- Evaluates model performance using standard classification metrics.
-- Displays prediction results and estimated spam probabilities.
-- Provides an accessible web interface for real-time message analysis.
-- Demonstrates the complete machine learning workflow, from dataset preparation to deployment.
+**Live application:** https://spam-guard-protection.vercel.app/  
+**GitHub repository:** https://github.com/balushetty07/spam-guard
 
 ---
 
-## 🌐 2. Live Application
+## 📑 Table of Contents
 
-| Resource          | Link                                                                       |
-| ----------------- | -------------------------------------------------------------------------- |
-| Live Website      | [Spam Guard](https://spam-guard-protection.vercel.app/)                    |
-| GitHub Repository | [balushetty07/spam-guard](https://github.com/balushetty07/spam-guard)      |
-| API Health Check  | [Check API Status](https://spam-guard-protection.vercel.app/api/health)    |
-| API Documentation | [FastAPI Documentation](https://spam-guard-protection.vercel.app/docs)     |
-| Model Metrics API | [Evaluation Metrics](https://spam-guard-protection.vercel.app/api/metrics) |
-
-**Deployment status:** The production API has been tested successfully. All three trained models are detected and available for predictions.
-
----
-
-## ✨ 3. Key Features
-
-### 🧠 Multiple Machine Learning Models
-
-The application integrates three classification algorithms and allows their predictions to be compared.
-
-### 🔍 Real-Time SMS Classification
-
-Users can enter a message and analyse it through the web interface.
-
-### 📊 Model Comparison
-
-Compare the performance of Naive Bayes, Logistic Regression, and MLP using accuracy, precision, recall, and F1-score.
-
-### 📈 Spam Probability Estimation
-
-Each model provides an estimated probability that the entered message belongs to the spam class.
-
-### 🧹 Text Preprocessing
-
-Messages are normalized using a shared preprocessing function before feature extraction.
-
-### 📚 Model Insights
-
-View model information and evaluation results to understand how the algorithms perform.
-
-### 🕘 Prediction History
-
-Recent prediction results can be viewed through the application's history interface.
-
-History is stored locally in the visitor's browser using LocalStorage rather than a central database.
-
-### 📱 Responsive Interface
-
-The frontend is designed to provide a consistent experience across desktop and smaller screens.
-
-### ☁️ Cloud Deployment
-
-The frontend and FastAPI backend are deployed through Vercel, making the application accessible through a public URL.
+1. [Project Overview](#-project-overview)
+2. [Objectives](#-project-objectives)
+3. [Live Application and Verification](#-live-application-and-verification)
+4. [Features](#-features)
+5. [System Architecture](#-system-architecture)
+6. [Technology Stack](#-technology-stack)
+7. [Repository Structure](#-repository-structure)
+8. [Dataset](#-dataset)
+9. [Text Preprocessing](#-text-preprocessing)
+10. [TF-IDF Feature Extraction](#-tf-idf-feature-extraction)
+11. [Machine Learning Models](#-machine-learning-models)
+12. [Training and Evaluation Method](#-training-and-evaluation-method)
+13. [Evaluation Results](#-evaluation-results)
+14. [Classification Decision Rule](#-classification-decision-rule)
+15. [Application Workflow](#-application-workflow)
+16. [REST API Reference](#-rest-api-reference)
+17. [Run Locally on Windows](#-run-locally-on-windows)
+18. [Retrain the Models](#-retrain-the-models)
+19. [Vercel Deployment](#-vercel-deployment)
+20. [Prediction History and Data Handling](#-prediction-history-and-data-handling)
+21. [Limitations and Responsible Use](#-limitations-and-responsible-use)
+22. [Possible Future Improvements](#-possible-future-improvements)
+23. [Academic Project Information](#-academic-project-information)
+24. [Acknowledgements and Dataset Citation](#-acknowledgements-and-dataset-citation)
 
 ---
 
-## 🏗️ 4. System Architecture
+## 📌 Project Overview
 
-Spam Guard follows a frontend-backend-machine-learning architecture.
+**Spam Guard** is a web-based SMS spam detection system that analyses text messages and classifies them as either **SPAM** or **HAM** (legitimate message).
 
-```mermaid
-flowchart TD
-    A["User enters SMS message"] --> B["Frontend: HTML, CSS, JavaScript"]
-    B --> C["FastAPI Prediction API"]
-    C --> D["Text Preprocessing"]
-    D --> E["TF-IDF Vectorizer"]
-    E --> F["Trained ML Models"]
-    F --> G["Multinomial Naive Bayes"]
-    F --> H["Logistic Regression"]
-    F --> I["MLP Neural Network"]
-    G --> J["Prediction and Spam Probability"]
-    H --> J
-    I --> J
-    J --> K["Frontend displays results"]
-    K --> L["Prediction History"]
-```
+The project combines Natural Language Processing with three supervised machine learning algorithms:
 
-### Workflow Explanation
+1. **Multinomial Naive Bayes**
+2. **Logistic Regression**
+3. **Multi-Layer Perceptron (MLP) Neural Network**
 
-1. The user enters an SMS message in the web interface.
-2. JavaScript sends the message to the FastAPI backend.
-3. The backend receives the message through the prediction endpoint.
-4. The shared preprocessing function cleans and normalizes the text.
-5. The trained TF-IDF vectorizer converts the processed text into numerical features.
-6. The selected machine learning model analyses those features.
-7. The model generates a classification and estimated spam probability.
-8. The backend returns the result to the frontend in JSON format.
-9. The frontend displays the prediction and probability to the user.
-10. The recent result can be retained in the browser's local prediction history.
+A shared text-cleaning function prepares messages, and a fitted **Term Frequency–Inverse Document Frequency (TF-IDF)** vectorizer converts them into numerical features. The selected trained model then estimates the probability that a message belongs to the spam class.
 
----
+The application has a browser-based frontend built with HTML, CSS, and JavaScript, and a Python backend built with FastAPI. The frontend and API are deployed through Vercel.
 
-## 🧰 5. Technology Stack
+> **Project scope:** Spam Guard is an academic classification and demonstration project. It identifies patterns learned from a labelled dataset; it does not independently verify a sender, phone number, website, or URL.
 
-| Technology   | Purpose                                     |
-| ------------ | ------------------------------------------- |
-| Python 3.13  | Main programming language                   |
-| FastAPI      | Backend REST API                            |
-| Uvicorn      | Local ASGI server                           |
-| Scikit-learn | Machine learning algorithms                 |
-| Pandas       | Dataset loading and manipulation            |
-| NumPy        | Numerical operations                        |
-| SciPy        | Scientific computing dependency             |
-| Joblib       | Saving and loading trained models           |
-| TF-IDF       | Text feature extraction                     |
-| HTML5        | Frontend structure                          |
-| CSS3         | Interface styling and responsive layout     |
-| JavaScript   | Frontend interactions and API communication |
-| LocalStorage | Browser-based prediction history            |
-| Git & GitHub | Version control and source code hosting     |
-| Vercel       | Cloud deployment                            |
+## 🎯 Project Objectives
 
----
+- Build a working SMS classification application using NLP and machine learning.
+- Clean and normalize incoming message text consistently during training and prediction.
+- Convert message text into numeric features using TF-IDF.
+- Train and compare three different classification algorithms.
+- Evaluate each model using accuracy, spam precision, spam recall, F1-score, and confusion matrices.
+- Return a predicted class and estimated spam/ham probabilities through a REST API.
+- Provide a web interface for selecting models, analysing messages, and reviewing model performance.
+- Deploy the application so it can be accessed through a public web address.
 
-## 📂 6. Project Structure
+## 🌐 Live Application and Verification
 
-```text
-spam-guard/
-│
-├── app.py
-│
-├── classifier.py
-│
-├── preprocessing.py
-│
-├── settings.py
-│
-├── models/
-│   ├── naive_bayes.joblib
-│   ├── logistic_regression.joblib
-│   ├── mlp.joblib
-│   ├── vectorizer.joblib
-│   ├── evaluation_metrics.json
-│   └── README.md
-│
-├── public/
-│   ├── index.html
-│   │
-│   ├── assets/
-│   │   ├── app.js
-│   │   ├── styles.css
-│   │   └── favicon.svg
-│   │
-│   └── data/
-│       └── evaluation_metrics.json
-│
-├── .env.example
-├── .gitignore
-├── .python-version
-├── .vercelignore
-│
-├── DEPLOYMENT.md
-├── pyproject.toml
-├── requirements.txt
-├── vercel.json
-└── README.md
-```
+| Resource | Link |
+|---|---|
+| Live website | [Open Spam Guard](https://spam-guard-protection.vercel.app/) |
+| API health check | [Open health endpoint](https://spam-guard-protection.vercel.app/api/health) |
+| Interactive API documentation | [Open Swagger UI](https://spam-guard-protection.vercel.app/docs) |
+| Model evaluation metrics | [Open metrics endpoint](https://spam-guard-protection.vercel.app/api/metrics) |
+| Available model information | [Open models endpoint](https://spam-guard-protection.vercel.app/api/models) |
+| Source code | [GitHub repository](https://github.com/balushetty07/spam-guard) |
 
-### Important Files
+### Production health check
 
-| File                       | Description                                                                 |
-| -------------------------- | --------------------------------------------------------------------------- |
-| `app.py`                   | FastAPI application, model loading, health checks, and prediction endpoints |
-| `classifier.py`            | Dataset processing, model training, evaluation, and model saving            |
-| `preprocessing.py`         | Shared text cleaning and normalization functions                            |
-| `settings.py`              | Shared backend classification configuration                                 |
-| `models/`                  | Saved trained models, TF-IDF vectorizer, and evaluation results             |
-| `public/index.html`        | Main website structure                                                      |
-| `public/assets/styles.css` | Website styling and responsive design                                       |
-| `public/assets/app.js`     | Frontend functionality and API communication                                |
-| `requirements.txt`         | Python package dependencies                                                 |
-| `pyproject.toml`           | Python project configuration and dependency declarations                    |
-| `vercel.json`              | Vercel function configuration                                               |
-| `.python-version`          | Python runtime selection                                                    |
-| `DEPLOYMENT.md`            | Additional deployment instructions                                          |
-
-**Dataset note:** The original `spam.csv` dataset is intentionally excluded from GitHub. It is needed locally when retraining the models, but it is not required for normal inference when the trained model artifacts are already available.
-
----
-
-## 📚 7. Dataset Description
-
-The project uses the **SMS Spam Collection Dataset**, containing labelled SMS messages.
-
-The dataset contains two important columns:
-
-| Column | Description                       |
-| ------ | --------------------------------- |
-| `v1`   | Message category: `ham` or `spam` |
-| `v2`   | Actual SMS message text           |
-
-### Dataset Distribution
-
-The final reported dataset contains 5,572 messages.
-
-| Category  | Number of Messages | Percentage |
-| --------- | -----------------: | ---------: |
-| HAM       |              4,825 |     86.60% |
-| SPAM      |                747 |     13.40% |
-| **Total** |          **5,572** |   **100%** |
-
-The dataset is imbalanced because legitimate messages significantly outnumber spam messages.
-
-To reduce the impact of this imbalance, the project uses stratified splitting and balanced training weights where configured.
-
-### Training and Testing Split
-
-The dataset is divided using an 80:20 stratified train-test split.
-
-| Dataset      | Messages |
-| ------------ | -------: |
-| Training set |    4,457 |
-| Testing set  |    1,115 |
-| Total        |    5,572 |
-
-The random state is set to `42` to make the split reproducible.
-
-The TF-IDF vectorizer is fitted only on the training data. The testing data is transformed using that already-fitted vectorizer to avoid information leakage from the test set.
-
----
-
-## 🧹 8. Natural Language Processing and Preprocessing
-
-Raw SMS messages contain uppercase letters, punctuation, URLs, and unnecessary whitespace.
-
-Preprocessing makes the messages more consistent before feature extraction.
-
-Spam Guard uses one shared `clean_text()` function for both training and prediction.
-
-### Preprocessing Steps
-
-**1. Lowercase Conversion**
-
-All text is converted to lowercase.
-
-Example:
-
-```text
-"CONGRATULATIONS You WON!"
-```
-
-becomes:
-
-```text
-"congratulations you won"
-```
-
-**2. URL Normalization**
-
-Detected URLs and common domain names are replaced with a common token:
-
-```text
-"http://example.com"
-```
-
-becomes:
-
-```text
-"urltoken"
-```
-
-This preserves the presence of a URL without treating every URL as a separate vocabulary item.
-
-**3. Punctuation Removal**
-
-Non-alphanumeric punctuation is removed while retaining digits.
-
-**4. Whitespace Normalization**
-
-Repeated spaces and unnecessary whitespace are collapsed into a single space.
-
-### Example
-
-Original message:
-
-```text
-URGENT! Your bank account will be suspended today.
-Verify your account immediately using this link:
-http://example.com
-```
-
-After preprocessing:
-
-```text
-urgent your bank account will be suspended today
-verify your account immediately using this link urltoken
-```
-
----
-
-## 🔢 9. Feature Extraction Using TF-IDF
-
-Machine learning algorithms cannot directly understand raw text. Text must first be converted into numerical features.
-
-Spam Guard uses **TF-IDF (Term Frequency–Inverse Document Frequency)**.
-
-TF-IDF gives numerical importance to words based on their occurrence in a message and their distribution across the document collection.
-
-The project uses:
-
-| Parameter                 | Value             |
-| ------------------------- | ----------------- |
-| Feature extraction method | TF-IDF            |
-| Maximum features          | 5,000             |
-| Stop words                | English           |
-| N-gram range              | Unigrams `(1, 1)` |
-| Normalization             | L2                |
-| IDF weighting             | Enabled           |
-
-### Why TF-IDF?
-
-- Converts text into numerical feature vectors.
-- Gives greater importance to informative words.
-- Reduces the influence of words that appear frequently throughout the dataset.
-- Provides a common feature representation for all three models.
-
-The same fitted vectorizer is used during inference to ensure that incoming messages are represented consistently with the training data.
-
----
-
-## 🤖 10. Machine Learning Algorithms
-
-Spam Guard implements three classification algorithms.
-
-### 10.1 Multinomial Naive Bayes
-
-Multinomial Naive Bayes is a probabilistic classification algorithm based on Bayes' theorem.
-
-It estimates the probability of a message belonging to a particular class based on the features present in that message.
-
-**Advantages:**
-
-- Computationally efficient.
-- Suitable for text classification.
-- Works effectively with sparse TF-IDF features.
-- Provides probability estimates through `predict_proba()`.
-
-**Configuration:**
-
-- Algorithm: `MultinomialNB`
-- Smoothing parameter: `alpha = 1.0`
-- Prior fitting: Enabled
-
-### 10.2 Logistic Regression
-
-Logistic Regression is a supervised classification algorithm that estimates the probability of a message belonging to a class.
-
-It uses a logistic function to map model scores into probability estimates.
-
-**Advantages:**
-
-- Effective for text classification.
-- Provides probability estimates.
-- Offers a useful comparison with probabilistic and neural-network approaches.
-- Supports balanced class weights.
-
-**Configuration:**
-
-| Parameter                  | Value               |
-| -------------------------- | ------------------- |
-| Algorithm                  | Logistic Regression |
-| Maximum iterations         | 1,000               |
-| Solver                     | LBFGS               |
-| Regularization parameter C | 1.0                 |
-| Class weight               | Balanced            |
-| Random state               | 42                  |
-
-### 10.3 Multi-Layer Perceptron (MLP) Neural Network
-
-The MLP is a feed-forward artificial neural network.
-
-It learns patterns in numerical input features using interconnected neurons and a hidden layer.
-
-**Architecture:**
-
-- Input layer: TF-IDF feature vector with up to 5,000 features.
-- Hidden layer: 32 neurons.
-- Activation function: ReLU.
-- Output layer: Two classes, HAM and SPAM.
-
-**Configuration:**
-
-| Parameter               | Value           |
-| ----------------------- | --------------- |
-| Algorithm               | `MLPClassifier` |
-| Hidden layer size       | `(32,)`         |
-| Activation              | ReLU            |
-| Solver                  | Adam            |
-| Learning rate           | 0.001           |
-| Batch size              | 128             |
-| Maximum iterations      | 60              |
-| Early stopping          | Enabled         |
-| Validation fraction     | 0.10            |
-| Random state            | 42              |
-| Training sample weights | Balanced        |
-
-### Why Use Three Models?
-
-Using multiple algorithms makes it possible to compare different approaches to the same classification problem.
-
-- Naive Bayes provides a probabilistic baseline.
-- Logistic Regression provides a linear classification approach.
-- MLP provides a neural-network-based approach.
-
-The comparison helps identify differences in accuracy, spam precision, recall, and F1-score.
-
----
-
-## 📊 11. Model Evaluation and Results
-
-The models were evaluated using a held-out test dataset containing 1,115 messages.
-
-The following metrics were calculated:
-
-| Metric    | Meaning                                                       |
-| --------- | ------------------------------------------------------------- |
-| Accuracy  | Overall proportion of correct predictions                     |
-| Precision | Proportion of predicted spam messages that were actually spam |
-| Recall    | Proportion of actual spam messages correctly detected         |
-| F1-score  | Harmonic mean of precision and recall                         |
-
-### Final Reported Performance
-
-| Model                   |   Accuracy | Spam Precision | Spam Recall | Spam F1-score |
-| ----------------------- | ---------: | -------------: | ----------: | ------------: |
-| Multinomial Naive Bayes | **97.31%** |     **98.37%** |      81.21% |        88.97% |
-| Logistic Regression     |     96.50% |         81.98% |  **94.63%** |        87.85% |
-| MLP Neural Network      |     96.05% |         79.66% |  **94.63%** |        86.50% |
-
-**Best accuracy:** Multinomial Naive Bayes — 97.31%.
-
-**Best spam recall:** Logistic Regression and MLP — 94.63%.
-
-**Best spam precision:** Multinomial Naive Bayes — 98.37%.
-
-These results demonstrate that different algorithms have different strengths. Naive Bayes achieved the highest overall accuracy and spam precision, while Logistic Regression and MLP detected a larger proportion of the spam messages in the test set.
-
-### Confusion Matrices
-
-A confusion matrix compares actual labels with predicted labels.
-
-Rows represent actual classes and columns represent predicted classes.
-
-#### Multinomial Naive Bayes
-
-```text
-                  Predicted
-                HAM    SPAM
-Actual HAM      964      2
-Actual SPAM      28    121
-```
-
-#### Logistic Regression
-
-```text
-                  Predicted
-                HAM    SPAM
-Actual HAM      935     31
-Actual SPAM       8    141
-```
-
-#### MLP Neural Network
-
-```text
-                  Predicted
-                HAM    SPAM
-Actual HAM      930     36
-Actual SPAM       8    141
-```
-
-**Interpretation:**
-
-- True Positive: Spam correctly identified as spam.
-- True Negative: Ham correctly identified as ham.
-- False Positive: Ham incorrectly identified as spam.
-- False Negative: Spam incorrectly identified as ham.
-
-The evaluation results are based on the reported local training run dated 2 December 2026. They should not be interpreted as a guarantee of performance on every new message.
-
----
-
-## ⚙️ 12. How Classification Works
-
-When a user submits a message, the backend uses the selected model to calculate its estimated spam probability.
-
-The system applies the configured spam decision level from `settings.py`.
-
-The output is:
-
-- `SPAM` when the estimated spam probability meets the configured decision level.
-- `HAM` otherwise.
-
-The application also returns the complementary ham probability.
-
-For example:
-
-```text
-Message:
-Congratulations! You have won a free gift card.
-
-Model:
-MLP Neural Network
-
-Prediction:
-SPAM
-
-Estimated Spam Probability:
-91.81%
-```
-
-The probability is a model estimate, not a guarantee that the message is malicious.
-
----
-
-## 🔌 13. Backend API Documentation
-
-The backend is implemented using FastAPI.
-
-### Available Endpoints
-
-| Method | Endpoint       | Purpose                               |
-| ------ | -------------- | ------------------------------------- |
-| GET    | `/api`         | API information                       |
-| GET    | `/api/health`  | Check backend and model availability  |
-| GET    | `/api/metrics` | Retrieve model evaluation metrics     |
-| GET    | `/api/models`  | Retrieve available model information  |
-| POST   | `/api/predict` | Classify a message                    |
-| GET    | `/docs`        | Interactive Swagger API documentation |
-
-### Health Check
-
-Request:
-
-```http
-GET /api/health
-```
-
-Example response:
+The deployed `/api/health` endpoint was tested successfully. It reported that the API was running and that all three trained classifiers were available.
 
 ```json
 {
@@ -597,20 +100,515 @@ Example response:
 }
 ```
 
-### Prediction API
+The live frontend was also manually tested with a normal message, a promotional message, and a bank-alert-style message. The selected models returned predictions through the deployed API.
 
-Request:
+## ✨ Features
+
+### Message classification
+
+- Analyse SMS text through the web interface.
+- Select one of the three trained classifiers.
+- Receive a `SPAM` or `HAM` prediction.
+- View estimated spam and ham probabilities.
+- View the selected model name and message length information.
+
+### Model insights
+
+- Compare accuracy, spam precision, spam recall, and F1-score.
+- Review the saved held-out test results.
+- Inspect each model's confusion matrix.
+- View dataset statistics and model configuration information.
+
+### User interface and history
+
+- Responsive dark-themed interface.
+- Model selection controls for Naive Bayes, Logistic Regression, and MLP.
+- Example messages for a personal SMS, promotion, and bank alert.
+- Copyable prediction summary.
+- Recent prediction history stored in the current browser.
+- Download prediction history as a CSV file.
+- API/model readiness indicator in the website header.
+
+The browser history stores up to the **40 most recent scans** in LocalStorage. It is local to the browser and is not a shared account-based history.
+
+## 🏗️ System Architecture
+
+Spam Guard follows a frontend → API → preprocessing → feature extraction → model → response workflow.
+
+```mermaid
+flowchart TD
+    A[User enters an SMS] --> B[HTML, CSS and JavaScript frontend]
+    B --> C[FastAPI REST API]
+    C --> D[Shared text preprocessing]
+    D --> E[Saved TF-IDF vectorizer]
+    E --> F{Selected classifier}
+    F --> G[Multinomial Naive Bayes]
+    F --> H[Logistic Regression]
+    F --> I[MLP Neural Network]
+    G --> J[Spam probability and class decision]
+    H --> J
+    I --> J
+    J --> K[JSON response]
+    K --> L[Display prediction in browser]
+    L --> M[Browser LocalStorage history]
+```
+
+### Main processing stages
+
+1. The user enters a message and chooses a model in the browser.
+2. JavaScript sends the message and selected model key to the FastAPI prediction endpoint.
+3. The backend validates the request and normalizes the message with `clean_text()`.
+4. The saved TF-IDF vectorizer transforms the cleaned text into a sparse feature vector.
+5. The selected model calculates class probabilities.
+6. The configured decision threshold determines whether the message is labelled `SPAM` or `HAM`.
+7. FastAPI returns the classification, probabilities, model information, and message statistics as JSON.
+8. JavaScript displays the result and optionally adds it to the browser's local history.
+
+## 🧰 Technology Stack
+
+| Technology | Role in the project |
+|---|---|
+| Python 3.13 | Backend programming language and model training |
+| FastAPI | REST API and request/response validation |
+| Uvicorn | Local ASGI development server |
+| Scikit-learn 1.9.1 | TF-IDF and machine learning algorithms |
+| Pandas | Reading and preparing the dataset |
+| NumPy | Numerical computation dependency |
+| SciPy | Scientific-computing dependency |
+| Joblib | Saving and loading trained model artifacts |
+| HTML5 | Frontend page structure |
+| CSS3 | Layout, styling, and responsive interface |
+| JavaScript | API requests, prediction display, and browser history |
+| LocalStorage | Client-side prediction history |
+| Git and GitHub | Version control and source-code hosting |
+| Vercel | Hosting the static frontend and Python API function |
+
+## 📂 Repository Structure
+
+```text
+spam-guard/
+│
+├── app.py                         # FastAPI backend and inference endpoints
+├── classifier.py                  # Dataset loading, training, evaluation, export
+├── preprocessing.py               # Shared SMS text-cleaning function
+├── settings.py                    # Shared model labels and decision threshold
+│
+├── models/
+│   ├── naive_bayes.joblib          # Trained Multinomial Naive Bayes model
+│   ├── logistic_regression.joblib  # Trained Logistic Regression model
+│   ├── mlp.joblib                  # Trained MLP neural network
+│   ├── vectorizer.joblib           # Fitted TF-IDF vectorizer
+│   ├── evaluation_metrics.json     # Latest training/evaluation report
+│   └── README.md                  # Model artifact notes
+│
+├── public/
+│   ├── index.html                  # Main frontend page
+│   ├── assets/
+│   │   ├── app.js                  # Frontend behaviour and API integration
+│   │   ├── styles.css              # Website styling
+│   │   └── favicon.svg             # Website icon
+│   └── data/
+│       └── evaluation_metrics.json # Bundled evaluation report for the frontend
+│
+├── .env.example                   # Example environment-file template
+├── .gitignore                     # Files excluded from version control
+├── .python-version                # Python runtime selection
+├── .vercelignore                  # Files excluded from Vercel deployment
+├── DEPLOYMENT.md                  # Additional deployment notes
+├── pyproject.toml                 # Project metadata and Vercel entry point
+├── requirements.txt               # Python dependencies
+├── vercel.json                    # Vercel function configuration
+└── README.md                      # Project documentation
+```
+
+### Important implementation files
+
+| File | Responsibility |
+|---|---|
+| `app.py` | Creates the FastAPI app, loads trusted model artifacts, exposes health/metrics/models/prediction endpoints, and serves the frontend locally. |
+| `classifier.py` | Loads and validates `spam.csv`, cleans messages, splits the dataset, fits TF-IDF, trains the models, evaluates them, and exports `.joblib` files and metrics. |
+| `preprocessing.py` | Defines `clean_text()`, used for both training messages and new prediction requests. |
+| `settings.py` | Defines the common spam decision level and display names/descriptions for the three models. |
+| `models/` | Contains the fitted vectorizer, three trained models, and evaluation report used by the deployed API. |
+| `public/assets/app.js` | Checks API readiness, calls endpoints, renders results/metrics/confusion matrices, and manages browser history. |
+| `public/assets/styles.css` | Defines the visual design and responsive layout. |
+| `public/index.html` | Defines the website sections and user interface. |
+
+**Dataset and environment files:** `spam.csv`, `.venv/`, Python cache files, and local environment secrets are excluded from Git using `.gitignore`. The dataset is needed to retrain the models but is not required for ordinary prediction when the saved model artifacts are already present.
+
+## 📚 Dataset
+
+The project is based on the **SMS Spam Collection** dataset, a public collection of SMS messages labelled as `ham` (legitimate) or `spam`.
+
+- Dataset source: [UCI Machine Learning Repository — SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+- Original dataset citation: Almeida, T. and Hidalgo, J. (2011), *SMS Spam Collection*, UCI Machine Learning Repository.
+- DOI: [10.24432/C5CC84](https://doi.org/10.24432/C5CC84)
+
+The training script expects a CSV file named `spam.csv` in the project root, with these columns:
+
+| Column | Meaning |
+|---|---|
+| `v1` | Message label: `ham` or `spam` |
+| `v2` | SMS message text |
+
+The script selects these two columns, removes rows with missing values, keeps only the `ham` and `spam` labels, and converts the labels to numeric values (`ham = 0`, `spam = 1`).
+
+### Dataset distribution used in the reported training run
+
+The processed dataset used for the reported training run contained **5,572 usable messages**.
+
+| Class | Messages | Approximate share |
+|---|---:|---:|
+| HAM | 4,825 | 86.6% |
+| SPAM | 747 | 13.4% |
+| **Total** | **5,572** | **100%** |
+
+The dataset is imbalanced: legitimate messages make up most of the records. The training pipeline uses stratified splitting and balanced training weights for Logistic Regression and MLP to account for the class distribution.
+
+### Preparing the dataset file
+
+The original UCI download is distributed as a tab-separated text file. The training script in this repository expects a comma-separated file named `spam.csv` with `v1` and `v2` headers. To convert the original tab-separated `SMSSpamCollection` file, place it in the project folder and run:
+
+```python
+import pandas as pd
+
+messages = pd.read_csv(
+    "SMSSpamCollection",
+    sep="\t",
+    header=None,
+    names=["v1", "v2"],
+    encoding="utf-8",
+)
+
+messages.to_csv("spam.csv", index=False)
+```
+
+The generated `spam.csv` should be placed next to `classifier.py`. It is intentionally not committed to this repository.
+
+## 🧹 Text Preprocessing
+
+The same `clean_text()` function is applied during model training and during live predictions. This keeps the input representation consistent.
+
+### Cleaning operations
+
+1. **Lowercase conversion:** converts message text to lowercase.
+2. **URL normalization:** replaces detected full URLs and domain-like text with the neutral token `urltoken`.
+3. **Punctuation and symbol removal:** replaces non-alphanumeric characters with spaces.
+4. **Digit preservation:** keeps numeric characters because numbers can be useful message features.
+5. **Whitespace normalization:** collapses repeated whitespace and trims leading/trailing spaces.
+
+### Example
+
+**Original message**
+
+```text
+URGENT! Your bank account will be suspended today.
+Verify your account immediately using this link: http://example.com
+```
+
+**After preprocessing**
+
+```text
+urgent your bank account will be suspended today verify your account immediately using this link urltoken
+```
+
+The token `urltoken` indicates that a URL-like pattern was present. It does **not** mean that the application has checked or confirmed that the URL is malicious.
+
+## 🔢 TF-IDF Feature Extraction
+
+Machine learning models require numerical input. Spam Guard uses **TF-IDF (Term Frequency–Inverse Document Frequency)** to transform cleaned SMS text into sparse numerical feature vectors.
+
+TF-IDF reflects how frequently a term appears in a message while reducing the relative importance of terms that appear throughout many messages.
+
+### TF-IDF configuration
+
+| Parameter | Value |
+|---|---|
+| Vectorizer | `TfidfVectorizer` |
+| Maximum features | `5,000` |
+| Stop words | English |
+| N-gram range | `(1, 1)` — unigrams |
+| Normalization | L2 |
+| Use inverse document frequency | `True` |
+| Smooth IDF | `True` |
+| Sublinear term frequency | `False` |
+| Binary counts | `False` |
+
+The dataset is split **before** fitting the vectorizer. The vectorizer learns its vocabulary and IDF values from the training messages only. The test messages are transformed using the already-fitted vectorizer. This helps prevent information leakage from the test set into feature fitting.
+
+The fitted vectorizer is saved as `models/vectorizer.joblib` and reused for live inference.
+
+## 🤖 Machine Learning Models
+
+All three algorithms use the same cleaned message and TF-IDF feature representation. Each model is trained and saved separately.
+
+### 1. Multinomial Naive Bayes
+
+Multinomial Naive Bayes is a probabilistic classifier based on Bayes' theorem. It estimates class probabilities using the feature values observed during training.
+
+**Why it is used:**
+
+- Computationally efficient.
+- Commonly used for text classification.
+- Works with sparse text feature matrices.
+- Provides class-probability estimates through `predict_proba()`.
+
+**Configured parameters:**
+
+| Parameter | Value |
+|---|---|
+| Estimator | `MultinomialNB` |
+| `alpha` | `1.0` |
+| `fit_prior` | `True` |
+| `class_prior` | `None` |
+
+### 2. Logistic Regression
+
+Logistic Regression is a supervised linear classification algorithm. It learns feature weights and maps the resulting score to a class-probability estimate.
+
+**Why it is used:**
+
+- Provides a strong linear baseline for text classification.
+- Supports probability estimates.
+- Can use class weights to compensate for an imbalanced dataset.
+
+**Configured parameters:**
+
+| Parameter | Value |
+|---|---|
+| Estimator | `LogisticRegression` |
+| `class_weight` | `balanced` |
+| `max_iter` | `1000` |
+| `solver` | `lbfgs` |
+| `C` | `1.0` |
+| `random_state` | `42` |
+
+### 3. Multi-Layer Perceptron (MLP) Neural Network
+
+The Multi-Layer Perceptron is a feed-forward artificial neural network. It learns patterns through weighted connections between an input layer, a hidden layer, and an output layer.
+
+**Architecture:**
+
+- **Input:** TF-IDF vector with up to 5,000 features.
+- **Hidden layer:** 32 neurons.
+- **Activation:** ReLU.
+- **Output:** Two classes — HAM and SPAM.
+
+**Configured parameters:**
+
+| Parameter | Value |
+|---|---|
+| Estimator | `MLPClassifier` |
+| `hidden_layer_sizes` | `(32,)` |
+| `activation` | `relu` |
+| `solver` | `adam` |
+| `alpha` | `0.0001` |
+| `batch_size` | `128` |
+| `learning_rate_init` | `0.001` |
+| `max_iter` | `60` |
+| `early_stopping` | `True` |
+| `validation_fraction` | `0.10` |
+| `n_iter_no_change` | `6` |
+| `random_state` | `42` |
+| Sample weighting | Balanced |
+
+### Why compare three algorithms?
+
+- **Naive Bayes** provides a probabilistic text-classification baseline.
+- **Logistic Regression** provides a linear classification approach with balanced class weighting.
+- **MLP** provides a neural-network approach that can learn non-linear relationships between input features.
+
+Comparing their results helps show the trade-offs between overall accuracy, spam precision, and spam recall.
+
+## 🧪 Training and Evaluation Method
+
+The training and evaluation pipeline is implemented in `classifier.py`.
+
+1. Read `spam.csv` and validate the `v1` and `v2` columns.
+2. Remove unusable rows and map `ham` to `0` and `spam` to `1`.
+3. Apply the shared `clean_text()` preprocessing function.
+4. Split the messages into training and testing sets using a stratified 80:20 split.
+5. Fit the TF-IDF vectorizer only on the training messages.
+6. Transform the training and testing messages into TF-IDF features.
+7. Train Naive Bayes, Logistic Regression, and MLP.
+8. Apply the same spam decision threshold used by the application.
+9. Calculate accuracy, spam precision, spam recall, spam F1-score, and confusion matrices.
+10. Export the vectorizer, trained models, and evaluation report to `models/`.
+
+### Split details
+
+| Item | Value |
+|---|---:|
+| Total usable messages | 5,572 |
+| Training records | 4,457 |
+| Testing records | 1,115 |
+| Training proportion | 80% |
+| Testing proportion | 20% |
+| Split method | Stratified |
+| Random state | 42 |
+| Maximum TF-IDF features | 5,000 |
+
+Stratification preserves approximately the same class proportion in the training and test subsets.
+
+## 📊 Evaluation Results
+
+The following results are from the saved evaluation report generated by `classifier.py` on **2 December 2026**. The metrics are calculated on the held-out test set of 1,115 messages, using the project's configured decision threshold.
+
+### Model comparison
+
+| Model | Accuracy | Spam precision | Spam recall | Spam F1-score |
+|---|---:|---:|---:|---:|
+| **Multinomial Naive Bayes** | **97.31%** | **98.37%** | 81.21% | 88.97% |
+| Logistic Regression | 96.50% | 81.98% | **94.63%** | **87.85%** |
+| MLP Neural Network | 96.05% | 79.66% | **94.63%** | 86.50% |
+
+### Key observations
+
+- **Highest accuracy:** Multinomial Naive Bayes — 97.31%.
+- **Highest spam precision:** Multinomial Naive Bayes — 98.37%.
+- **Highest spam recall:** Logistic Regression and MLP — 94.63% each.
+- Naive Bayes produced fewer false positives in this test run, while Logistic Regression and MLP detected more of the actual spam messages.
+
+Accuracy alone does not describe the full behaviour of an imbalanced classifier. Precision, recall, and the confusion matrix are also important when evaluating spam detection.
+
+### Confusion matrices
+
+Rows represent the **actual class** and columns represent the **predicted class**.
+
+#### Multinomial Naive Bayes
+
+| Actual class | Predicted HAM | Predicted SPAM |
+|---|---:|---:|
+| HAM | 964 | 2 |
+| SPAM | 28 | 121 |
+
+#### Logistic Regression
+
+| Actual class | Predicted HAM | Predicted SPAM |
+|---|---:|---:|
+| HAM | 935 | 31 |
+| SPAM | 8 | 141 |
+
+#### MLP Neural Network
+
+| Actual class | Predicted HAM | Predicted SPAM |
+|---|---:|---:|
+| HAM | 930 | 36 |
+| SPAM | 8 | 141 |
+
+### Metric definitions
+
+| Metric | Meaning |
+|---|---|
+| Accuracy | Fraction of all test messages classified correctly. |
+| Spam precision | Of the messages predicted as spam, the fraction that were actually spam. |
+| Spam recall | Of all actual spam messages, the fraction detected by the model. |
+| Spam F1-score | Harmonic mean of spam precision and spam recall. |
+| True positive (TP) | Spam correctly predicted as spam. |
+| True negative (TN) | Ham correctly predicted as ham. |
+| False positive (FP) | Ham incorrectly predicted as spam. |
+| False negative (FN) | Spam incorrectly predicted as ham. |
+
+These are results from one held-out test run. They are not a guarantee of performance on unseen messages, different languages, or future spam campaigns.
+
+## ⚖️ Classification Decision Rule
+
+The backend uses a shared spam decision level defined in `settings.py`:
+
+```python
+SPAM_DECISION_LEVEL = 0.35
+```
+
+The decision rule is:
+
+- If the estimated spam probability is **greater than or equal to 0.35 (35%)**, classify the message as `SPAM`.
+- Otherwise, classify the message as `HAM`.
+
+This operating point is set lower than the common 0.50 cutoff to increase sensitivity to the minority spam class. It can also increase false positives, so the probability score should be interpreted with care.
+
+**Example:** A Naive Bayes spam probability of `45.57%` is classified as `SPAM` because it is above the configured 35% decision level.
+
+The spam probability is the model's estimate. It is not proof that a message is fraudulent, and it may not be perfectly calibrated.
+
+## 🔄 Application Workflow
+
+### User workflow
+
+1. Open the [Spam Guard website](https://spam-guard-protection.vercel.app/).
+2. Check that the API status indicates that the models are online.
+3. Select Naive Bayes, Logistic Regression, or MLP.
+4. Enter an SMS message or choose one of the built-in examples.
+5. Select **Analyse message**.
+6. Review the predicted class, spam probability, ham probability, and selected model.
+7. Review model performance and confusion matrices in the Model Insights section.
+8. View, clear, or download the recent browser history.
+
+### Examples manually tested on the deployed application
+
+These example predictions were returned by the live application during manual testing. The probabilities vary by model.
+
+| Example message type | Naive Bayes | Logistic Regression | MLP |
+|---|---:|---:|---:|
+| Normal lunch conversation | HAM — 0.30% spam | HAM — 5.04% spam | HAM — 2.96% spam |
+| Promotional gift-card message | SPAM — 80.07% spam | SPAM — 93.59% spam | SPAM — 91.81% spam |
+| Bank account suspension warning | SPAM — 45.57% spam | SPAM — 75.17% spam | SPAM — 84.07% spam |
+
+These are demonstrations using selected messages, not an additional accuracy evaluation.
+
+## 🔌 REST API Reference
+
+The backend is implemented with FastAPI. All prediction requests and responses use JSON.
+
+### Available endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api` | Basic API information and documentation paths. |
+| `GET` | `/api/health` | Reports API status, model-artifact readiness, Python version, and scikit-learn version. |
+| `GET` | `/api/metrics` | Returns the saved evaluation metrics for the website. |
+| `GET` | `/api/models` | Returns model keys, names, and descriptions. |
+| `POST` | `/api/predict` | Analyses a message using the selected model. |
+| `GET` | `/docs` | Interactive Swagger documentation provided by FastAPI. |
+
+### Health check
+
+**Request**
+
+```http
+GET /api/health
+```
+
+**Example response**
+
+```json
+{
+  "status": "ok",
+  "service": "Spam Guard API",
+  "models_ready": true,
+  "available_models": [
+    "naive_bayes",
+    "logistic_regression",
+    "mlp"
+  ],
+  "runtime_python": "3.13.18",
+  "runtime_scikit_learn": "1.9.1"
+}
+```
+
+### Prediction endpoint
+
+**Request**
 
 ```http
 POST /api/predict
 Content-Type: application/json
 ```
 
-Example request body:
+**Request body**
 
 ```json
 {
-  "message": "Congratulations! You have won a free gift card.",
+  "message": "Congratulations! You have won a special reward. Claim your free gift card today!",
   "model": "mlp"
 }
 ```
@@ -621,235 +619,230 @@ Supported model keys:
 - `logistic_regression`
 - `mlp`
 
-The response includes:
+The message must contain 1–10,000 characters after request validation. The model key must be one of the three supported values.
 
-- Predicted class.
-- Spam probability.
-- Ham probability.
-- Model name and key.
-- Explanation.
-- Message character count.
-- Message word count.
+**Response fields**
 
-### API Documentation
+| Field | Description |
+|---|---|
+| `prediction` | Predicted class: `SPAM` or `HAM`. |
+| `spam_probability` | Estimated probability for the spam class, from 0 to 1. |
+| `ham_probability` | Complementary estimated probability for the ham class, from 0 to 1. |
+| `model_key` | Selected model identifier. |
+| `model_name` | Display name of the selected model. |
+| `explanation` | Short explanation associated with the classification. |
+| `characters` | Number of characters in the submitted message. |
+| `words` | Number of whitespace-separated words in the submitted message. |
 
-The deployed FastAPI application provides interactive documentation at:
+**Illustrative response structure**
 
-[https://spam-guard-protection.vercel.app/docs](https://spam-guard-protection.vercel.app/docs)
+```json
+{
+  "prediction": "SPAM",
+  "spam_probability": 0.9181,
+  "ham_probability": 0.0819,
+  "model_key": "mlp",
+  "model_name": "MLP Neural Network",
+  "explanation": "The selected model found text patterns associated with spam. Treat unexpected links and requests cautiously.",
+  "characters": 78,
+  "words": 13
+}
+```
 
----
+The response values above illustrate the schema; actual probabilities and message counts depend on the submitted message and model.
 
-## 💻 14. Run the Project Locally
-
-Follow these steps to run Spam Guard on a Windows computer.
+## 💻 Run Locally on Windows
 
 ### Prerequisites
 
-Install:
+- Windows 10 or Windows 11.
+- Python 3.13 (64-bit).
+- Visual Studio Code or another code editor.
+- Internet connection for installing the Python dependencies.
 
-- Python 3.13 (64-bit)
-- Visual Studio Code
-- Git (optional, for version control)
+### 1. Clone the repository
 
-### Step 1: Clone the Repository
-
-Open the VS Code terminal:
+Open a terminal and run:
 
 ```bash
 git clone https://github.com/balushetty07/spam-guard.git
-```
-
-Move into the project directory:
-
-```bash
 cd spam-guard
 ```
 
-### Step 2: Prepare the Dataset
+### 2. Prepare the dataset
 
-Place the SMS Spam Collection dataset file named `spam.csv` in the root project directory, alongside `classifier.py`.
+For **retraining**, put a CSV file named `spam.csv` in the project root. It must contain:
 
-The CSV must contain the columns `v1` and `v2`.
+- `v1` — `ham` or `spam` label.
+- `v2` — message text.
 
-The dataset is intentionally not included in this GitHub repository.
+See [Preparing the dataset file](#preparing-the-dataset-file) for converting the original tab-separated UCI file.
 
-### Step 3: Create a Virtual Environment
+> The dataset is not included in this GitHub repository. The committed trained model artifacts are enough to run predictions without the dataset; the dataset is needed only when training the models again.
 
-```bash
+### 3. Create a virtual environment
+
+```powershell
 py -3.13 -m venv .venv
 ```
 
-### Step 4: Install Dependencies
+### 4. Install dependencies
 
-```bash
+```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-```
-
-```bash
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Step 5: Train the Models
+### 5. Start the application
 
-```bash
-.\.venv\Scripts\python.exe classifier.py
-```
-
-This generates the trained model artifacts inside the `models/` directory:
-
-```text
-models/
-├── naive_bayes.joblib
-├── logistic_regression.joblib
-├── mlp.joblib
-├── vectorizer.joblib
-└── evaluation_metrics.json
-```
-
-### Step 6: Start the Backend
-
-```bash
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn app:app --reload --port 8000
 ```
 
-### Step 7: Open the Website
+### 6. Open the local website
 
-Visit:
+- Website: http://127.0.0.1:8000/
+- API health: http://127.0.0.1:8000/api/health
+- API documentation: http://127.0.0.1:8000/docs
+- Model metrics: http://127.0.0.1:8000/api/metrics
 
-```text
-http://127.0.0.1:8000
+For local development, `app.py` mounts the `public/` folder at the root path when the application is not running in the Vercel environment.
+
+## 🧠 Retrain the Models
+
+Retraining is optional when using the model files already committed in `models/`. It is required when changing the dataset or training configuration.
+
+After preparing `spam.csv` and installing dependencies, run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe classifier.py
 ```
 
-Check the API:
+The script:
+
+1. Loads and validates the dataset.
+2. Cleans the messages using `clean_text()`.
+3. Creates the stratified train/test split.
+4. Fits the TF-IDF vectorizer on the training subset.
+5. Trains all three classifiers.
+6. Evaluates the models using the shared 35% spam decision level.
+7. Saves the fitted vectorizer, three trained models, and evaluation report in `models/`.
+
+### Generated model artifacts
 
 ```text
-http://127.0.0.1:8000/api/health
+models/
+├── vectorizer.joblib
+├── naive_bayes.joblib
+├── logistic_regression.joblib
+├── mlp.joblib
+└── evaluation_metrics.json
 ```
 
-Open interactive API documentation:
+The training script writes a complete set of artifacts into a temporary staging directory and then promotes the saved files into `models/`. It does not overwrite the legacy root-level `.pkl` artifacts from the earlier project version.
 
-```text
-http://127.0.0.1:8000/docs
-```
+**Important:** Use trusted model files only. Joblib loads Python objects and should not be used to load artifacts from unknown or untrusted sources.
 
----
+## ☁️ Vercel Deployment
 
-## ☁️ 15. Deployment on Vercel
+The production application is deployed on Vercel.
 
-Spam Guard is deployed using Vercel.
+### Deployment layout
 
-### Deployment Architecture
+- **Frontend:** Static HTML, CSS, and JavaScript in `public/`, served by Vercel's static delivery layer.
+- **Backend:** FastAPI application exposed as a Python Function through `app.py`.
+- **Model artifacts:** Four trusted `.joblib` artifacts in `models/` — one TF-IDF vectorizer and three trained classifiers.
+- **Runtime:** Python 3.13.
+- **Machine learning library:** Scikit-learn 1.9.1.
 
-- Frontend: Static HTML, CSS, and JavaScript files served from `public/`.
-- Backend: FastAPI application running as a Python Function.
-- Model artifacts: Trained `.joblib` files stored in the repository's `models/` directory.
-- Runtime: Python 3.13.
-- Machine learning library: Scikit-learn 1.9.1.
+### Main deployment configuration files
 
-### Deployment Steps
+| File | Purpose |
+|---|---|
+| `vercel.json` | Sets the Vercel Python function configuration and maximum duration. |
+| `pyproject.toml` | Defines project metadata, Python version requirement, dependencies, and `app:app` entry point. |
+| `requirements.txt` | Lists the Python dependencies. |
+| `.python-version` | Selects Python 3.13. |
+| `.vercelignore` | Excludes unnecessary files from the deployment upload. |
 
-1. Push the project source code and trusted trained model artifacts to GitHub.
+### Deployment outline
+
+1. Push the project files and trained model artifacts to GitHub.
 2. Import the GitHub repository into Vercel.
-3. Select the project root as the root directory.
-4. Configure the Python runtime using the included project configuration.
-5. Deploy the application.
-6. Verify the health, metrics, and prediction endpoints.
+3. Set the project root directory to the repository root.
+4. Use the repository's Python project configuration and dependency declarations.
+5. Deploy the project.
+6. Open `/api/health` and confirm that `models_ready` is `true` and all three model keys are listed.
+7. Open the website and run test messages through each classifier.
 
-The repository includes `vercel.json`, `pyproject.toml`, `.python-version`, and the required dependency declarations.
+**Production URL:** [https://spam-guard-protection.vercel.app/](https://spam-guard-protection.vercel.app/)
 
-### Production URL
+## 🗂️ Prediction History and Data Handling
 
-[https://spam-guard-protection.vercel.app/](https://spam-guard-protection.vercel.app/)
+- Messages entered in the website are sent to the FastAPI backend for analysis.
+- The frontend stores up to 40 recent prediction records in the visitor's browser using LocalStorage.
+- The history can be cleared from the interface or downloaded as a CSV file.
+- LocalStorage history is browser-specific. It is not synchronized across devices and is not a server-side user account database.
+- The application does not need the original training dataset to make predictions when its saved model artifacts are present.
 
-The production API health endpoint confirms that all three models are available.
+Do not enter passwords, one-time passwords (OTPs), banking credentials, or other private information into the demo.
 
----
+## ⚠️ Limitations and Responsible Use
 
-## 🔐 16. Security, Privacy and Limitations
+- The models learn from a specific English-language SMS dataset and may not generalize to every language, region, message style, or new scam pattern.
+- A `SPAM` prediction is a model classification, not proof of fraud.
+- A `HAM` prediction does not guarantee that a message or link is safe.
+- Probability estimates are model outputs and may not be perfectly calibrated.
+- The 35% decision threshold increases sensitivity to spam but can increase false positives.
+- The system analyses message text; it does not authenticate the sender or open and inspect URLs.
+- The evaluation scores describe one held-out test split and do not guarantee future performance.
+- The website is an academic demonstration and should not be used as the only protection against phishing, fraud, or malicious messages.
 
-Spam Guard is an academic machine learning project intended for demonstration and learning.
+## 🚀 Possible Future Improvements
 
-Important considerations:
+- Add a larger and more diverse SMS dataset.
+- Evaluate multilingual message support.
+- Perform threshold tuning using a separate validation set.
+- Add probability calibration analysis.
+- Add automated unit and integration tests.
+- Add model explainability for influential words and features.
+- Improve API monitoring and deployment checks.
+- Explore additional classical ML and neural-network models.
+- Add optional authenticated accounts and synchronized history if server-side storage is introduced.
 
-- The system classifies message text based on patterns learned from its training dataset.
-- A SPAM prediction does not independently prove that a sender or URL is malicious.
-- A HAM prediction does not guarantee that a message is safe.
-- Spam probability estimates may not be perfectly calibrated.
-- The model may perform differently on languages, message formats, or scam patterns not adequately represented in the training data.
-- Messages submitted for prediction are sent to the backend API for analysis.
-- Recent prediction history is stored in browser LocalStorage, not in a shared server-side database.
-- The application does not authenticate SMS senders or independently verify URLs.
-- Only trusted model artifacts generated by the project's own training pipeline should be loaded. Joblib model files use Python object deserialization and must not be obtained from untrusted sources.
+## 🎓 Academic Project Information
 
-This project should be treated as a classification and educational tool, not as a replacement for security software or independent verification.
+| Item | Details |
+|---|---|
+| Project title | **Spam Guard — Intelligent SMS Spam Detection System** |
+| Domain | Machine Learning and Natural Language Processing |
+| Department | Electronics and Communication Engineering |
+| Institution | SJCE, Mysuru |
+| Main language | Python |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | FastAPI |
+| Deployment | Vercel |
 
----
-
-## 🚀 17. Future Enhancements
-
-Possible future improvements include:
-
-- Adding larger and more diverse SMS datasets.
-- Improving detection of new phishing and scam patterns.
-- Supporting multiple languages.
-- Exploring additional machine learning algorithms.
-- Improving probability calibration.
-- Adding automated unit and integration tests.
-- Introducing user accounts and cloud-based prediction history.
-- Adding model explainability to show which text patterns influence predictions.
-- Adding continuous model evaluation and retraining.
-- Improving API monitoring and deployment automation.
-
----
-
-## 🎓 18. Academic Project Information
-
-**Project Title:** Spam Guard — Intelligent SMS Spam Detection System
-
-**Domain:** Machine Learning and Natural Language Processing
-
-**Programming Language:** Python
-
-**Department:** Electronics and Communication Engineering
-
-**Institution:** SJCE, Mysuru
-
-### Project Contributors
+### Project contributors
 
 - **Balu S** — Project implementation
 - **Vijaya Kumar**
 - **Ganesh SP**
 
----
+## 🙌 Acknowledgements and Dataset Citation
 
-## 📖 19. Key Learning Outcomes
+We acknowledge the creators and contributors of the SMS Spam Collection dataset and the developers of the open-source tools used in this project, including Python, Scikit-learn, Pandas, NumPy, SciPy, FastAPI, Uvicorn, and Joblib.
 
-Through this project, the following concepts and technologies are demonstrated:
+**Dataset citation**
 
-1. Understanding and handling a labelled text dataset.
-2. Applying NLP preprocessing techniques.
-3. Converting text into numerical features using TF-IDF.
-4. Implementing supervised machine learning algorithms.
-5. Training and evaluating multiple classification models.
-6. Understanding accuracy, precision, recall, F1-score, and confusion matrices.
-7. Saving and loading trained models using Joblib.
-8. Developing REST APIs using FastAPI.
-9. Connecting a JavaScript frontend to a Python backend.
-10. Deploying a machine learning application using Vercel.
-11. Managing project source code using Git and GitHub.
+Almeida, T. and Hidalgo, J. (2011). *SMS Spam Collection*. UCI Machine Learning Repository. [https://doi.org/10.24432/C5CC84](https://doi.org/10.24432/C5CC84).
+
+The UCI dataset page identifies the dataset licence as [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Please retain the dataset attribution when redistributing or adapting the dataset.
 
 ---
 
-## 🙌 20. Acknowledgements
+## 🛡️ Spam Guard
 
-We acknowledge the contributors of the SMS Spam Collection Dataset and the developers of the open-source Python machine learning ecosystem, particularly Scikit-learn, Pandas, NumPy, FastAPI, and Joblib.
+**Message Intelligence — applying NLP and machine learning to SMS spam classification.**
 
-We also acknowledge the tools and platforms used for development, version control, and deployment.
-
----
-
-\<p align="center">
-&#x20; \<strong>🛡️ Spam Guard — Making Message Classification Smarter.\</strong>
-&#x20; \<br>
-&#x20; \<sub>Built with Python, Machine Learning, NLP, and FastAPI.\</sub>
-\</p>
+[Visit the live application](https://spam-guard-protection.vercel.app/) · [View the source code on GitHub](https://github.com/balushetty07/spam-guard)
